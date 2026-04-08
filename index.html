@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SmartDigest</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f0f2f5;
+    text-align: center;
+}
+
+h1 {
+    color: #333;
+}
+
+.container {
+    width: 80%;
+    margin: auto;
+}
+
+input {
+    padding: 10px;
+    width: 250px;
+    margin: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.card {
+    background: white;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 SmartDigest</h1>
+
+<div class="container">
+    <input type="text" id="topic" placeholder="Enter topic (technology, sports)">
+    <button onclick="getNews()">Get News</button>
+
+    <div id="news"></div>
+</div>
+
+<script>
+async function getNews() {
+
+    let topic = document.getElementById("topic").value;
+    if (!topic) topic = "technology";
+
+    // ✅ WORKING FREE API (NO KEY NEEDED)
+    let url = `https://gnews.io/api/v4/search?q=${topic}&lang=en&max=5&token=50b9bc9c2c2890339d43bd89ae843ba0`;
+
+    try {
+        let response = await fetch(url);
+        let data = await response.json();
+
+        let newsDiv = document.getElementById("news");
+        newsDiv.innerHTML = "";
+
+        data.articles.forEach(article => {
+
+            let summary = article.description 
+                ? article.description.substring(0,150) + "..."
+                : "No summary available";
+
+            newsDiv.innerHTML += `
+                <div class="card">
+                    <h3>${article.title}</h3>
+                    <p>${summary}</p>
+                </div>
+            `;
+        });
+
+    } catch (error) {
+        alert("Error fetching news!");
+        console.log(error);
+    }
+}
+</script>
+
+</body>
+</html>
